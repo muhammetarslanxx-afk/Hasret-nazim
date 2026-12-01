@@ -51,6 +51,8 @@ button:active {
   transform: scale(.96);
 }
 
+/* ŞİFRE EKRANI */
+
 #passwordScreen {
   position: fixed;
   inset: 0;
@@ -85,6 +87,8 @@ button:active {
   color: #ffd1d1;
 }
 
+/* ANA SAYFA */
+
 #siteContent {
   display: none;
   padding: 25px 14px 60px;
@@ -101,6 +105,8 @@ button:active {
   border: 1px solid rgba(255,255,255,.2);
   box-shadow: 0 0 20px rgba(255,180,240,.2);
 }
+
+/* FOTOĞRAF SLAYTI */
 
 .slideshow {
   position: relative;
@@ -135,6 +141,15 @@ button:active {
   color: #ffe0f7;
 }
 
+/* MÜZİK */
+
+audio {
+  width: 100%;
+  max-width: 350px;
+}
+
+/* ŞİİRLER */
+
 .poem {
   white-space: pre-wrap;
   line-height: 2;
@@ -153,6 +168,8 @@ button:active {
   50% { opacity: 0; }
 }
 
+/* SÜRPRİZ MESAJ */
+
 #surprise {
   display: none;
   line-height: 2;
@@ -162,9 +179,17 @@ button:active {
 }
 
 @keyframes surpriseFade {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
+/* UÇUŞAN KALPLER */
 
 .heart {
   position: fixed;
@@ -184,6 +209,37 @@ button:active {
     transform: translateY(-110vh) rotate(360deg);
     opacity: 0;
   }
+}
+
+/* CANLI ZAMAN SAYACI */
+
+.time-counter {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.time-box {
+  min-width: 75px;
+  padding: 15px 10px;
+  border-radius: 15px;
+  background: rgba(255,190,240,.18);
+  border: 1px solid rgba(255,255,255,.25);
+}
+
+.time-box strong {
+  display: block;
+  font-size: 27px;
+  color: #ffd6f5;
+}
+
+.time-box span {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  color: #ffe7f8;
 }
 
 /* KOKİNA ANİMASYONU */
@@ -248,6 +304,8 @@ button:active {
   }
 }
 
+/* TELEFON UYUMLULUĞU */
+
 @media (max-width: 600px) {
   h1 {
     font-size: 25px;
@@ -265,6 +323,15 @@ button:active {
     width: 85px;
     right: 5px;
     bottom: 5px;
+  }
+
+  .time-box {
+    min-width: 65px;
+    padding: 12px 8px;
+  }
+
+  .time-box strong {
+    font-size: 23px;
   }
 }
 </style>
@@ -327,12 +394,43 @@ button:active {
       <img src="foto19.jpg" class="slide" alt="Fotoğraf 19">
     </div>
 
-    <div class="photo-counter" id="photoCounter">
-      1 / 19
-    </div>
+    <div class="photo-counter" id="photoCounter">1 / 19</div>
 
     <button onclick="previousSlide()">❮ Önceki</button>
     <button onclick="nextSlide()">Sonraki ❯</button>
+  </div>
+
+  <!-- ZAMAN SAYACI -->
+
+  <div class="card">
+    <h2>💜 Birlikte Geçen Zamanımız 💜</h2>
+    <p>15 Ekim 2026'dan beri...</p>
+
+    <div class="time-counter">
+
+      <div class="time-box">
+        <strong id="days">0</strong>
+        <span>Gün</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="hours">0</strong>
+        <span>Saat</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="minutes">0</strong>
+        <span>Dakika</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="seconds">0</strong>
+        <span>Saniye</span>
+      </div>
+
+    </div>
+
+    <p>❤️ Her saniyesi ayrı bir hatıra...</p>
   </div>
 
   <!-- MÜZİK -->
@@ -350,15 +448,53 @@ button:active {
   <!-- ŞİİR 1 -->
 
   <div class="card">
-    <h2>💜 İlk Şiir 💜</h2>
-    <div class="poem" id="poem1">Birinci şiirini buraya yaz.</div>
+    <h2>💜 Özledim Seni 💜</h2>
+
+    <div class="poem" id="poem1">Papatyam, menekşern, sarı gülüm,
+Gözüm nuru bebeğim, nazlı bülbülüm,
+Bağbâna, gülzâra okunsun sözüm,
+Sesin ver rüzgara özledim seni!
+
+Sen geldin geleli işbu cihâna,
+Bir başka oldu her sey, tendeki câna,
+Sen bir meleksin düşmem gümâna,
+Sesin ver rüzgara özledim seni!
+
+Ayrılık çok zor şey söyle annene,
+Az da bir, çoğu da böyle sevene,
+Kar tânesi bir tânesi Ümmü Gülsüm'üm,
+Sesin ver rüzgara özledim seni!
+
+Ansızın çıkta gel, ben bilmeyeyim,
+Firâkın bitsin de ben gülmeyeyim,
+Bir nefes ver ki hiç ölmeyeyim,
+Tutun gel rüzgara özledim seni!
+
+Yüreğimde resmin, Ah! Nâr-ı semum,
+Âlem gündüz olsa da karanlık önüm,
+Sensizlik bir değil bin sefer ölüm,
+Sesin ver rüzgara özledim seni!</div>
   </div>
 
   <!-- ŞİİR 2 -->
 
   <div class="card">
-    <h2>🌹 İkinci Şiir 🌹</h2>
-    <div class="poem" id="poem2">İkinci şiirini buraya yaz.</div>
+    <h2>🌹 Senin Yüzündür 🌹</h2>
+
+    <div class="poem" id="poem2">Şimdi şiir bence senin yüzündür,
+Şimdi benim tahtım senin dizindir
+Sevgilim, saadet ikimizindir,
+Göklerden gelen bir yadigâr gibi.
+
+Sözün şiirlerin mükemmelidir
+Senden başkasın seven delidir,
+Yüzün çiçeklerin en güzelidir.
+Gözlerin bilinmez bir diyar gibi.
+
+Başını göğsüme sakla sevgilim,
+Güzel saçlarında dolaşsın elim.
+Bir gün ağlıyalım, bir gün gülelim,
+Sevişen yaramaz çocuklar gibi.</div>
   </div>
 
   <!-- SÜRPRİZ MESAJ -->
@@ -366,9 +502,7 @@ button:active {
   <div class="card">
     <h2>🎁 Sana Küçük Bir Sürpriz</h2>
 
-    <button onclick="showSurprise()">
-      Sürprizi Aç ❤️
-    </button>
+    <button onclick="showSurprise()">Sürprizi Aç ❤️</button>
 
     <div id="surprise">
       <p>
@@ -394,7 +528,7 @@ button:active {
 
 </div>
 
-<!-- SÜREKLİ HAREKET EDEN KOKİNA -->
+<!-- KOKİNA ANİMASYONU -->
 
 <div class="kokina-gif">
   <svg viewBox="0 0 150 180">
@@ -444,16 +578,18 @@ button:active {
 /* ŞİFRE KONTROLÜ */
 
 function checkPassword() {
-  const password = document.getElementById("passwordInput").value;
+  const password =
+    document.getElementById("passwordInput").value;
 
   if (password === "15.10.26") {
+
     document.getElementById("passwordScreen").style.display = "none";
     document.getElementById("siteContent").style.display = "block";
 
     const song = document.getElementById("ourSong");
 
     song.play().catch(() => {
-      console.log("Müzik için oynat düğmesine basabilirsin.");
+      console.log("Müziği başlatmak için oynat düğmesine basabilirsin.");
     });
 
     startSlideshow();
@@ -466,6 +602,15 @@ function checkPassword() {
   }
 }
 
+/* ENTER TUŞUYLA ŞİFRE GİRİŞİ */
+
+document.getElementById("passwordInput")
+  .addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      checkPassword();
+    }
+  });
+
 /* FOTOĞRAF SLAYTI */
 
 let currentSlide = 0;
@@ -474,6 +619,7 @@ let slideTimer;
 const slides = document.querySelectorAll(".slide");
 
 function showSlide(index) {
+
   slides.forEach(slide => {
     slide.classList.remove("active");
   });
@@ -505,7 +651,9 @@ function startSlideshow() {
 /* UÇUŞAN KALPLER */
 
 function startHearts() {
+
   setInterval(() => {
+
     const heart = document.createElement("div");
 
     heart.className = "heart";
@@ -587,6 +735,53 @@ function startPoems() {
 function showSurprise() {
   document.getElementById("surprise").style.display = "block";
 }
+
+/* 15 EKİM 2026'DAN BERİ GEÇEN ZAMAN */
+
+function updateLoveCounter() {
+
+  // Başlangıç: 15 Ekim 2026, saat 00:00
+  // Aylar JavaScript'te 0'dan başlar. 9 = Ekim.
+
+  const startDate = new Date(2026, 9, 15, 0, 0, 0);
+  const now = new Date();
+
+  const difference = now.getTime() - startDate.getTime();
+
+  if (difference < 0) {
+
+    document.getElementById("days").textContent = "0";
+    document.getElementById("hours").textContent = "0";
+    document.getElementById("minutes").textContent = "0";
+    document.getElementById("seconds").textContent = "0";
+
+    return;
+  }
+
+  const totalSeconds = Math.floor(difference / 1000);
+
+  const days = Math.floor(totalSeconds / 86400);
+
+  const hours = Math.floor(
+    (totalSeconds % 86400) / 3600
+  );
+
+  const minutes = Math.floor(
+    (totalSeconds % 3600) / 60
+  );
+
+  const seconds = totalSeconds % 60;
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
+}
+
+/* SAYACI HER SANİYE GÜNCELLE */
+
+updateLoveCounter();
+setInterval(updateLoveCounter, 1000);
 
 </script>
 
