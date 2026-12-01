@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hasret Naz’ım 💜</title>
+<title>Hasret Naz'ım 💜</title>
 
 <style>
 * {
@@ -17,179 +17,254 @@ body {
   font-family: Georgia, serif;
   color: white;
   text-align: center;
-  background: linear-gradient(135deg, #1a002b, #4b176d, #24003b);
+  background: linear-gradient(135deg, #210b35, #57246f, #9b5cae);
   overflow-x: hidden;
+}
+
+h1 {
+  color: #ffd6f5;
+  font-size: 30px;
+  text-shadow: 0 0 15px #ff9de6;
+}
+
+h2 {
+  color: #ffd4f1;
+}
+
+p {
+  line-height: 1.8;
+}
+
+button {
+  border: none;
+  border-radius: 25px;
+  padding: 12px 20px;
+  margin: 7px;
+  background: #e8a5dc;
+  color: #42134e;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
 }
 
 #passwordScreen {
   position: fixed;
   inset: 0;
-  background: linear-gradient(135deg, #24003b, #702b91);
+  z-index: 20;
   display: flex;
-  justify-content: center;
   align-items: center;
-  z-index: 1000;
+  justify-content: center;
   padding: 20px;
+  background: linear-gradient(135deg, #210b35, #793c91);
 }
 
 .password-box {
-  background: rgba(255,255,255,0.12);
-  padding: 30px;
-  border-radius: 20px;
   width: 100%;
   max-width: 350px;
-  box-shadow: 0 0 30px #d68aff;
+  padding: 30px 20px;
+  border-radius: 25px;
+  background: rgba(255,255,255,.12);
+  box-shadow: 0 0 30px #e6a0ff;
 }
 
-input {
-  padding: 12px;
-  border-radius: 10px;
-  border: none;
-  width: 100%;
+.password-box input {
+  width: 90%;
+  padding: 13px;
   margin: 15px 0;
+  border: none;
+  border-radius: 20px;
   text-align: center;
   font-size: 18px;
 }
 
-button {
-  background: #d8a4ff;
-  color: #310047;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 25px;
-  font-size: 16px;
-  cursor: pointer;
-  margin: 8px;
-}
-
-button:active {
-  transform: scale(0.96);
+#error {
+  color: #ffd1d1;
 }
 
 #siteContent {
   display: none;
-  padding: 20px;
-  max-width: 750px;
-  margin: auto;
+  padding: 25px 14px 60px;
   position: relative;
   z-index: 1;
 }
 
-h1 {
-  color: #f1d5ff;
-  text-shadow: 0 0 15px #d68aff;
-}
-
 .card {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 20px;
-  padding: 20px;
-  margin: 25px 0;
-  box-shadow: 0 0 20px rgba(210,140,255,0.15);
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 22px 16px;
+  border-radius: 22px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 0 20px rgba(255,180,240,.2);
 }
 
-.slideshow img {
+.slideshow {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 430px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(0,0,0,.2);
+}
+
+.slide {
   display: none;
   width: 100%;
-  height: 380px;
+  height: 100%;
   object-fit: contain;
-  border-radius: 15px;
 }
 
-.slideshow img.active {
+.slide.active {
   display: block;
-  animation: fadeIn 0.8s ease;
+  animation: photoFade 1s ease;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
+@keyframes photoFade {
+  from { opacity: .3; }
   to { opacity: 1; }
 }
 
 .photo-counter {
-  color: #e6b8ff;
   margin-top: 12px;
-  font-size: 17px;
-}
-
-.poem-title {
-  color: #e6b8ff;
-  font-size: 25px;
-  margin-bottom: 20px;
+  color: #ffe0f7;
 }
 
 .poem {
   white-space: pre-wrap;
-  overflow-wrap: break-word;
   line-height: 2;
   font-size: 17px;
-  min-height: 100px;
-  text-align: center;
+  color: #fff0fb;
+  min-height: 50px;
+  text-align: left;
 }
 
 .typing-cursor::after {
-  content: "▍";
-  color: #e6b8ff;
-  animation: blink 0.7s infinite;
+  content: "|";
+  animation: cursorBlink .7s infinite;
 }
 
-@keyframes blink {
+@keyframes cursorBlink {
   50% { opacity: 0; }
-}
-
-.heart {
-  position: fixed;
-  bottom: -30px;
-  animation: floatHeart 7s linear forwards;
-  pointer-events: none;
-  z-index: 0;
-}
-
-@keyframes floatHeart {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-110vh);
-    opacity: 0;
-  }
 }
 
 #surprise {
   display: none;
   line-height: 2;
-  font-size: 18px;
-  margin-top: 20px;
-  white-space: pre-line;
+  font-size: 17px;
+  color: #ffe0f7;
+  animation: surpriseFade 1.5s ease;
 }
 
-footer {
-  padding: 30px;
-  color: #e6b8ff;
+@keyframes surpriseFade {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-audio {
+.heart {
+  position: fixed;
+  bottom: -40px;
+  z-index: 2;
+  pointer-events: none;
+  animation: heartFloat 7s linear forwards;
+}
+
+@keyframes heartFloat {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: 1; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* KOKİNA ANİMASYONU */
+
+.kokina-gif {
+  position: fixed;
+  right: 10px;
+  bottom: 12px;
+  width: 115px;
+  z-index: 5;
+  pointer-events: none;
+  transform-origin: bottom center;
+  animation: kokinaSallan 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(255,190,220,.35));
+}
+
+.kokina-gif svg {
   width: 100%;
-  max-width: 400px;
+  overflow: visible;
+}
+
+@keyframes kokinaSallan {
+  0%, 100% {
+    transform: rotate(-7deg) translateY(0);
+  }
+  50% {
+    transform: rotate(7deg) translateY(-9px);
+  }
+}
+
+.kokina-meyve {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: meyveParla 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes meyveParla {
+  from {
+    filter: brightness(.85);
+    transform: scale(.95);
+  }
+  to {
+    filter: brightness(1.5);
+    transform: scale(1.12);
+  }
+}
+
+.kokina-isik {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: isikYan 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes isikYan {
+  from {
+    opacity: .15;
+    transform: scale(.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.4);
+  }
 }
 
 @media (max-width: 600px) {
-  #siteContent {
-    padding: 12px;
+  h1 {
+    font-size: 25px;
   }
 
-  .slideshow img {
-    height: 300px;
-  }
-
-  .card {
-    padding: 15px;
+  .slideshow {
+    height: 340px;
   }
 
   .poem {
-    font-size: 16px;
+    font-size: 15px;
+  }
+
+  .kokina-gif {
+    width: 85px;
+    right: 5px;
+    bottom: 5px;
   }
 }
 </style>
@@ -198,32 +273,37 @@ audio {
 <body>
 
 <!-- ŞİFRE EKRANI -->
+
 <div id="passwordScreen">
   <div class="password-box">
-    <h1>Hasret Naz’ım 💜</h1>
+    <h1>💜 Hasret Naz'ım 💜</h1>
     <p>Bu küçük dünyanın kapısı sana özel...</p>
 
     <input
       type="password"
       id="passwordInput"
       placeholder="Şifreyi gir"
-      onkeydown="if(event.key === 'Enter') checkPassword()"
     >
 
-    <button onclick="checkPassword()">Kalbime Gir 💜</button>
-    <p id="errorMessage"></p>
+    <br>
+
+    <button onclick="checkPassword()">Kapıyı Aç ❤️</button>
+
+    <p id="error"></p>
   </div>
 </div>
 
-<!-- ANA SİTE -->
+<!-- ANA SAYFA -->
+
 <div id="siteContent">
 
-  <h1>Hasret Naz’ım 💜</h1>
-  <p>Bu sayfanın her satırı sana...</p>
+  <h1>Hasret Naz'ım 💜</h1>
+  <p>Sen benim hem hasretim hem nazımsın...</p>
 
-  <!-- 19 FOTOĞRAF -->
+  <!-- FOTOĞRAFLAR -->
+
   <div class="card">
-    <h2>💜 Anılarımız 💜</h2>
+    <h2>📸 Bizim Hatıralarımız</h2>
 
     <div class="slideshow">
       <img src="foto1.jpg" class="slide active" alt="Fotoğraf 1">
@@ -256,112 +336,124 @@ audio {
   </div>
 
   <!-- MÜZİK -->
+
   <div class="card">
     <h2>🎵 Bizim Şarkımız</h2>
+    <p>Her dinlediğimde seni hatırlatan şarkı...</p>
 
     <audio id="ourSong" controls loop preload="auto">
       <source src="muzik2.mp3" type="audio/mpeg">
-      Tarayıcınız müzik oynatmayı desteklemiyor.
+      Tarayıcın müzik dosyasını desteklemiyor.
     </audio>
   </div>
 
-  <!-- BİRİNCİ ŞİİR -->
+  <!-- ŞİİR 1 -->
+
   <div class="card">
-    <h2 class="poem-title">💜 Özledim Seni 💜</h2>
-
-    <div class="poem" id="poem1">
-Papatyam, menekşern, sarı gülüm,
-Gözüm nuru bebeğim, nazlı bülbülüm,
-Bağbâna, gülzâra okunsun sözüm,
-Sesin ver rüzgara özledim seni!
-
-Sen geldin geleli işbu cihâna,
-Bir başka oldu her sey, tendeki câna,
-Sen bir meleksin düşmem gümâna,
-Sesin ver rüzgara özledim seni!
-
-Ayrılık çok zor şey söyle annene,
-Az da bir, çoğu da böyle sevene,
-Kar tânesi bir tânesi Ümmü Gülsüm'üm,
-Sesin ver rüzgara özledim seni!
-
-Ansızın çıkta gel, ben bilmeyeyim,
-Firâkın bitsin de ben gülmeyeyim,
-Bir nefes ver ki hiç ölmeyeyim,
-Tutun gel rüzgara özledim seni!
-
-Yüreğimde resmin, Ah! Nâr-ı semum,
-Âlem gündüz olsa da karanlık önüm,
-Sensizlik bir değil bin sefer ölüm,
-Sesin ver rüzgara özledim seni!
-    </div>
+    <h2>💜 İlk Şiir 💜</h2>
+    <div class="poem" id="poem1">Birinci şiirini buraya yaz.</div>
   </div>
 
-  <!-- İKİNCİ ŞİİR -->
+  <!-- ŞİİR 2 -->
+
   <div class="card">
-    <h2 class="poem-title">🌹 Senin Yüzündür 🌹</h2>
-
-    <div class="poem" id="poem2">
-Şimdi şiir bence senin yüzündür,
-Şimdi benim tahtım senin dizindir
-Sevgilim, saadet ikimizindir,
-Göklerden gelen bir yadigâr gibi.
-
-Sözün şiirlerin mükemmelidir
-Senden başkasın seven delidir,
-Yüzün çiçeklerin en güzelidir.
-Gözlerin bilinmez bir diyar gibi.
-
-Başını göğsüme sakla sevgilim,
-Güzel saçlarında dolaşsın elim.
-Bir gün ağlıyalım, bir gün gülelim,
-Sevişen yaramaz çocuklar gibi.
-    </div>
+    <h2>🌹 İkinci Şiir 🌹</h2>
+    <div class="poem" id="poem2">İkinci şiirini buraya yaz.</div>
   </div>
 
   <!-- SÜRPRİZ MESAJ -->
-  <div class="card">
-    <h2>Bir de sana söylemek istediğim... 💌</h2>
 
-    <button onclick="showSurprise()">Sürprizi Aç 💜</button>
+  <div class="card">
+    <h2>🎁 Sana Küçük Bir Sürpriz</h2>
+
+    <button onclick="showSurprise()">
+      Sürprizi Aç ❤️
+    </button>
 
     <div id="surprise">
-Bazen kelimeler hissettiklerimizi anlatmaya yetmez.
-Bu sayfa da sana söylemek istediklerimin küçücük bir parçası...
+      <p>
+        Bazen kelimeler hissettiklerimizi anlatmaya yetmez.
+        Bu sayfa da sana söylemek istediklerimin küçücük bir parçası...
+      </p>
 
-Her fotoğraf bir hatıra, her şarkı ayrı bir duygu,
-her satır sana anlatmak istediğim güzel şeylerin küçük bir parçası.
+      <p>
+        Her fotoğraf bir hatıra, her şarkı ayrı bir duygu,
+        her satır sana anlatmak istediğim güzel şeylerin küçük bir parçası.
+      </p>
 
-Umarım bu sayfa yüzünde güzel bir tebessüm bırakır.
-İyi ki hayatımdasın. Her şeyin en güzeli senin olsun. 💜
+      <p>
+        Umarım bu sayfa yüzünde güzel bir tebessüm bırakır.
+        İyi ki hayatımdasın. Her şeyin en güzeli senin olsun. 💜
+      </p>
+
+      <h2>Hasret Naz'ım ❤️</h2>
     </div>
   </div>
 
-  <footer>
-    Hasret Naz’ım 💜
-    <br>
-    Sonsuzluğa...
-  </footer>
+  <p>💜 Sonsuza kadar güzel hatıralar biriktirmek dileğiyle... 💜</p>
 
+</div>
+
+<!-- SÜREKLİ HAREKET EDEN KOKİNA -->
+
+<div class="kokina-gif">
+  <svg viewBox="0 0 150 180">
+
+    <g fill="none" stroke="#267b38" stroke-width="4"
+       stroke-linecap="round">
+      <path d="M75 175 Q65 100 75 15"/>
+      <path d="M72 130 Q30 100 15 65"/>
+      <path d="M73 110 Q115 85 135 45"/>
+      <path d="M72 85 Q35 55 40 25"/>
+      <path d="M75 65 Q105 40 105 15"/>
+    </g>
+
+    <g fill="#318c43">
+      <ellipse cx="22" cy="70" rx="19" ry="7"
+        transform="rotate(35 22 70)"/>
+      <ellipse cx="128" cy="48" rx="19" ry="7"
+        transform="rotate(-35 128 48)"/>
+      <ellipse cx="42" cy="30" rx="18" ry="7"
+        transform="rotate(35 42 30)"/>
+      <ellipse cx="106" cy="20" rx="18" ry="7"
+        transform="rotate(-35 106 20)"/>
+      <ellipse cx="48" cy="112" rx="18" ry="7"
+        transform="rotate(35 48 112)"/>
+    </g>
+
+    <g class="kokina-meyve">
+      <circle cx="48" cy="90" r="12" fill="#d71935"/>
+      <circle cx="75" cy="105" r="12" fill="#ed1c3b"/>
+      <circle cx="100" cy="82" r="12" fill="#c8102e"/>
+      <circle cx="65" cy="58" r="12" fill="#e21c3d"/>
+      <circle cx="105" cy="43" r="11" fill="#d71935"/>
+      <circle cx="32" cy="55" r="11" fill="#ed1c3b"/>
+    </g>
+
+    <g fill="#fff1a8" class="kokina-isik">
+      <path d="M20 25 L23 33 L31 36 L23 39 L20 47 L17 39 L9 36 L17 33Z"/>
+      <path d="M125 105 L128 112 L135 115 L128 118 L125 125 L122 118 L115 115 L122 112Z"/>
+      <path d="M85 15 L87 20 L92 22 L87 24 L85 29 L83 24 L78 22 L83 20Z"/>
+    </g>
+
+  </svg>
 </div>
 
 <script>
 
-/* ŞİFRE */
-const PASSWORD = "15.10.26";
+/* ŞİFRE KONTROLÜ */
 
 function checkPassword() {
-  const input = document.getElementById("passwordInput").value;
+  const password = document.getElementById("passwordInput").value;
 
-  if (input === PASSWORD) {
+  if (password === "15.10.26") {
     document.getElementById("passwordScreen").style.display = "none";
     document.getElementById("siteContent").style.display = "block";
 
     const song = document.getElementById("ourSong");
 
     song.play().catch(() => {
-      // Tarayıcı otomatik oynatmayı engellerse
-      // kullanıcı müziği oynat tuşuyla başlatabilir.
+      console.log("Müzik için oynat düğmesine basabilirsin.");
     });
 
     startSlideshow();
@@ -369,12 +461,13 @@ function checkPassword() {
     startPoems();
 
   } else {
-    document.getElementById("errorMessage").textContent =
-      "Şifre yanlış, tekrar dene 💜";
+    document.getElementById("error").textContent =
+      "Şifre yanlış. Tekrar dene ❤️";
   }
 }
 
 /* FOTOĞRAF SLAYTI */
+
 let currentSlide = 0;
 let slideTimer;
 
@@ -409,8 +502,36 @@ function startSlideshow() {
   }, 4000);
 }
 
-/* ŞİİRLERİ HARF HARF YAZ */
+/* UÇUŞAN KALPLER */
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.textContent = ["💜", "💕", "💖", "❤️"][
+      Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+      (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+
+  }, 500);
+}
+
+/* ŞİİRLERİ HARF HARF YAZMA */
+
 function startPoems() {
+
   const poems = [
     document.getElementById("poem1"),
     document.getElementById("poem2")
@@ -425,6 +546,7 @@ function startPoems() {
   let poemIndex = 0;
 
   function writeNextPoem() {
+
     if (poemIndex >= poems.length) return;
 
     const element = poems[poemIndex];
@@ -435,12 +557,17 @@ function startPoems() {
     element.classList.add("typing-cursor");
 
     function writeCharacter() {
+
       if (index < text.length) {
+
         element.textContent += text.charAt(index);
+
         index++;
 
         setTimeout(writeCharacter, 45);
+
       } else {
+
         element.classList.remove("typing-cursor");
 
         poemIndex++;
@@ -456,31 +583,9 @@ function startPoems() {
 }
 
 /* SÜRPRİZ MESAJ */
+
 function showSurprise() {
   document.getElementById("surprise").style.display = "block";
-}
-
-/* UÇAN KALPLER */
-function startHearts() {
-  setInterval(() => {
-    const heart = document.createElement("div");
-
-    heart.className = "heart";
-
-    heart.textContent = ["💜", "💕", "💖", "❤️"][
-      Math.floor(Math.random() * 4)
-    ];
-
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (15 + Math.random() * 25) + "px";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-      heart.remove();
-    }, 7000);
-
-  }, 500);
 }
 
 </script>
